@@ -1048,6 +1048,31 @@
 
       <hr class="cs-divider">
 
+      <!-- A Little Fire playable embed -->
+      <section class="cs-section" id="little-fire">
+        <div class="cs-section-label">Built-in Arcade</div>
+        <h2>A Little <em>Fire</em></h2>
+        <p>
+          Cairn also ships with a built-in arcade — headlined by <strong>A Little Fire</strong>, a 3D voxel survival roguelike where you gather wood, explore procedural caverns, and defend your campfire through ten nights. Everything — models, shaders, lighting, spatial acoustics, and the adaptive Nordic soundtrack — is synthesized in pure TypeScript with zero external assets.
+        </p>
+        <div id="lf-embed" style="position:relative;aspect-ratio:16/10;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(ellipse at 50% 65%, rgba(245,158,11,0.14), #121016 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;margin:1.5rem 0;">
+          <div style="font-family:var(--font-d);font-size:1.75rem;color:var(--ink);line-height:1.1;">Keep the fire <em style="color:var(--accent);font-style:italic;">burning</em>.</div>
+          <p style="margin:0;max-width:420px;font-size:0.9rem;color:var(--muted);">Playable right in your browser with keyboard, mouse, touch, or gamepad. Progress saves locally.</p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+            <button id="lf-play-inline" type="button" class="btn-primary" style="border:none;cursor:pointer;">Play Here</button>
+            <a href="little-fire/" class="btn-secondary">Open Fullscreen</a>
+          </div>
+        </div>
+        <script>
+          document.getElementById('lf-play-inline').addEventListener('click', function () {
+            var box = document.getElementById('lf-embed');
+            box.innerHTML = '<iframe src="little-fire/" title="A Little Fire" allow="fullscreen; gamepad" style="width:100%;height:100%;border:0;display:block;background:#121016;"></iframe>';
+          });
+        </script>
+      </section>
+
+      <hr class="cs-divider">
+
       <!-- Changelog -->
       <section class="cs-section changelog-section">
         <div class="cs-section-label">Changelog</div>
