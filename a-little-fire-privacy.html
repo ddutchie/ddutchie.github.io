@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy policy · A Little Fire</title>
+  <meta name="description" content="A Little Fire has no ads, tracking, analytics or accounts. What the game stores, and what Game Center does.">
+  <link rel="icon" href="content/little-fire/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="content/little-fire/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #1a1714;
+      --bg-raised: #1f1c18;
+      --bg-card:   #252018;
+      --border:    #332d24;
+      --ink:       #f5f0e8;
+      --muted:     #9a8f7e;
+      --faint:     #4d4438;
+      --accent:    #f59e0b;
+      --accent2:   #d97706;
+      --font-d:    'DM Serif Display', Georgia, serif;
+      --font-b:    'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-b);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(26,23,20,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245,158,11,0.08);
+    }
+    .nav-logo {
+      font-family: var(--font-d);
+      font-size: 1.1rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .nav-logo em { font-style: italic; color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); color: var(--bg); }
+
+    /* ── Hero ────────────────────────────────────────── */
+    .hero {
+      padding: 10rem 4rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(245,158,11,0.03) 40px,
+        rgba(245,158,11,0.03) 41px
+      );
+      mask-image: radial-gradient(ellipse 70% 90% at 80% 40%, black 20%, transparent 75%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--accent); }
+    .back-link svg { width: 14px; height: 14px; }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--font-d);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-subtitle strong { color: var(--ink); font-weight: 500; }
+
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .meta-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .meta-value {
+      font-size: 0.88rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .meta-value a { color: var(--accent); }
+    .meta-value a:hover { text-decoration: underline; }
+
+    /* ── Stack tags ─────────────────────────────────── */
+    .tag-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--bg-card);
+    }
+
+    /* ── Article body ────────────────────────────────── */
+    .article {
+      padding: 5rem 4rem;
+    }
+    .article-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Section headers */
+    .cs-section {
+      margin-bottom: 4rem;
+    }
+    .cs-section-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .cs-section-label::before {
+      content: '';
+      display: block;
+      width: 20px; height: 1px;
+      background: var(--accent);
+    }
+    .cs-section h2 {
+      font-family: var(--font-d);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .cs-section h2 em { font-style: italic; color: var(--accent); }
+
+    .cs-section h3 {
+      font-family: var(--font-b);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 2rem 0 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .cs-section p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .cs-section p strong { color: var(--ink); font-weight: 600; }
+    .cs-section p em { color: var(--accent); font-style: italic; }
+
+    .cs-section ul, .cs-section ol {
+      margin: 0 0 1.25rem 1.25rem;
+    }
+    .cs-section li {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .cs-section li strong { color: var(--ink); font-weight: 600; }
+
+    /* Divider */
+    .cs-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 4rem 0;
+    }
+
+    /* CTA footer */
+    .cs-footer {
+      padding: 5rem 4rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .cs-footer-inner { max-width: 580px; margin: 0 auto; }
+    .cs-footer h2 {
+      font-family: var(--font-d);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .cs-footer h2 em { font-style: italic; color: var(--accent); }
+    .cs-footer p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .footer-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      border-radius: 5px;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      border-radius: 5px;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+    .cs-section p a, .cs-section li a, .fine a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .fine { font-size: 0.8rem; color: var(--muted); margin-top: 2rem; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero, .article, .cs-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .hero-screenshot { border-radius: 6px; margin-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a href="index.html" class="nav-logo">Gerard <em>Slee</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="resume.html" target="_blank">Resume</a></li>
+      <li><a href="mailto:ddutchie@gmail.com" class="nav-cta">Get in touch</a></li>
+    </ul>
+  </nav>
+
+  <main class="article" style="padding-top:9rem">
+    <div class="article-inner">
+      <a href="a-little-fire.html" class="back-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg> A Little Fire</a>
+      <h1 class="hero-title">Privacy <em>policy</em></h1>
+      <p class="hero-subtitle"><strong>A Little Fire does not collect your personal data.</strong> It has no ads, no tracking, no analytics, and no account with me.</p>
+      <p class="fine" style="margin:0 0 3rem">Last updated: December 26, 2026</p>
+
+      <section class="cs-section">
+        <h2>What this covers</h2>
+        <p>The game A Little Fire for iPhone, iPad, Apple TV and Mac, and the version you can play in a browser on this site. It is made by Gerard Slee, called “I” and “me” here.</p>
+      </section>
+      <section class="cs-section">
+        <h2>What stays on your device</h2>
+        <p>Your saved run, best score and settings are stored on your device, or in your browser if you play there. They are not sent to me. If you back up your device, your backup may include them.</p>
+        <p>To erase them, delete the app. On a Mac, also delete the folder <strong>~/Library/Containers/com.cairn.alittlefire</strong>. In a browser, clear this site’s data.</p>
+      </section>
+      <section class="cs-section">
+        <h2>Playing with friends</h2>
+        <p>Online play is optional and uses Apple’s Game Center. If you choose it:</p>
+        <ul>
+          <li>Apple signs you in, finds other players, and connects you to them.</li>
+          <li>Game Center gives the game an identifier for each player. The devices in your match share these to tell players apart. The game does not save them or send them to me, and it shows made-up hero names instead of your own.</li>
+          <li>What happens in the game, such as where your hero moves and the quick calls you pick, is sent to the other players in your match. There is no text or voice chat.</li>
+          <li>Players you do not know may join when you search for a group. Depending on your Game Center settings, Apple may show them your Game Center profile.</li>
+        </ul>
+        <p>I have no server for this and receive none of it. Apple handles Game Center data under <a href="https://www.apple.com/legal/privacy/">its own privacy policy</a>.</p>
+      </section>
+      <section class="cs-section">
+        <h2>Crash reports from Apple</h2>
+        <p>If you allow your device to share analytics with app developers, Apple may send me crash reports and usage figures. They do not tell me who you are. You can turn this off in your device’s privacy settings. If you test the game through TestFlight, Apple also shares your crash reports and any feedback you send with me.</p>
+      </section>
+      <section class="cs-section">
+        <h2>This website</h2>
+        <p>This site is hosted on GitHub Pages and loads its fonts from Google. Both receive your IP address when you open a page, as any web host does. See the privacy policies of <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> and <a href="https://policies.google.com/privacy">Google</a>. I use no cookies or analytics here.</p>
+      </section>
+      <section class="cs-section">
+        <h2>If you email me</h2>
+        <p>I use your address and message only to answer you. Ask me to delete them and I will.</p>
+      </section>
+      <section class="cs-section">
+        <h2>Children</h2>
+        <p>The game does not collect personal data from anyone, including children. Parents can limit online play with Screen Time and Game Center settings.</p>
+      </section>
+      <section class="cs-section">
+        <h2>Changes and questions</h2>
+        <p>If this policy changes, I will update this page and the date at the top. Questions? Email <a href="mailto:ddutchie@gmail.com?subject=A%20Little%20Fire">ddutchie@gmail.com</a>.</p>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>
