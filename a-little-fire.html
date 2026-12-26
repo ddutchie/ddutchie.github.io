@@ -361,6 +361,18 @@
       .hero, .article, .cs-footer { padding-left: 1.5rem; padding-right: 1.5rem; }
       .hero-screenshot { border-radius: 6px; margin-top: 2rem; }
     }
+  
+    /* ── Open fires ──────────────────────────────────── */
+    .cs-section .fires { list-style: none; margin: 1.25rem 0; padding: 0; border-top: 1px solid var(--border); }
+    .fires li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+    .fires strong { color: var(--ink); font-weight: 600; }
+    .fires a { color: var(--accent); font-weight: 600; padding: 0.4rem 0.2rem; }
+    .fires a:hover { text-decoration: underline; }
+    .fire-code { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .fire-code label { color: var(--muted); }
+    .fire-code input { width: 7.5rem; padding: 0.7rem 0.8rem; font: 600 1rem var(--font-b); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; }
+    .fire-code input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .fire-code button { background: none; font-family: inherit; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -424,7 +436,7 @@
 
       <section class="cs-section">
         <h2>Bring <em>friends</em></h2>
-        <p>Two or three players can keep one fire alive over Game Center, on iPhone, iPad, Apple TV and Mac. On Apple TV and Mac, two players can also share one screen.</p>
+        <p>Two or three players can keep one fire alive over Game Center, on iPhone, iPad, Apple TV and Mac. On Apple TV and Mac, two players can also share one screen. In the browser version you can send a friend a link, or join an open game. Browser players and app players cannot meet yet.</p>
         <figure><img src="content/little-fire/together.jpg" alt="Two heroes defend the campfire on one screen, each with their own buttons." width="1600" height="1000" loading="lazy"><figcaption>Two players on one screen</figcaption></figure>
         <div class="phones">
           <figure><img src="content/little-fire/phone-1-raid.jpg" alt="A storm raid at the campfire on iPhone." width="640" height="1391" loading="lazy"></figure>
@@ -436,6 +448,16 @@
 
       <hr class="cs-divider">
 
+      <section class="cs-section" id="open-fires" hidden>
+        <h2>Open <em>fires</em></h2>
+        <p>These players are looking for company, in the browser version. Join one, or start your own: choose Play with friends on the title screen, then Find players.</p>
+        <ul class="fires" id="fires" aria-live="polite"></ul>
+        <form class="fire-code" action="little-fire/">
+          <label for="join">Has a friend given you a code?</label>
+          <input id="join" name="join" required minlength="5" maxlength="5" pattern="[A-Za-z2-9]{5}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE">
+          <button class="btn-secondary" type="submit">Join</button>
+        </form>
+      </section>
       <section class="cs-section" id="support">
         <h2>Support</h2>
         <p>Found a bug, or stuck on something? Email <a href="mailto:ddutchie@gmail.com?subject=A%20Little%20Fire">ddutchie@gmail.com</a>. Say which device you play on and what happened. A screenshot helps.</p>
@@ -443,17 +465,41 @@
         <h3>Where is my run saved?</h3>
         <p>On the device you play on. The game saves as you go. Runs do not move between devices.</p>
         <h3>How do I play with friends?</h3>
-        <p>Sign in to Game Center in your device’s settings, then choose Play with friends on the title screen. Everyone needs the same version of the game.</p>
+        <p>Sign in to Game Center in your device’s settings, then choose Play with friends on the title screen. Everyone needs the same version of the game. In a browser there is nothing to sign in to: choose Play with friends, then Invite friends, and send the link.</p>
         <h3>How do two of us play on one screen?</h3>
         <p>On Apple TV or Mac, connect two game controllers. On the title screen, the second player presses A to join. On a Mac with one controller, press Command-2 on the title screen and the second player uses the keyboard.</p>
         <h3>Can I play without a controller?</h3>
         <p>Yes. Use touch on iPhone and iPad, the Siri Remote on Apple TV, or the keyboard on Mac.</p>
         <h3>Do I need to be online?</h3>
-        <p>Only to play with friends over Game Center.</p>
+        <p>Only to play with friends, and to open the browser version.</p>
         <p class="fine"><a href="a-little-fire-privacy.html">Privacy policy</a></p>
       </section>
     </div>
   </main>
 
+  <script>
+    // Where the browser version's players meet. While it is out of reach, the section stays hidden.
+    const MEETING_PLACE = '';
+    const section = document.getElementById('open-fires'), fires = document.getElementById('fires');
+    async function lookForFires() {
+      if (document.hidden) return;
+      let games;
+      try { ({ games } = await (await fetch(MEETING_PLACE + '/games')).json()); } catch { section.hidden = true; return; }
+      section.hidden = false;
+      const rows = games.map(({ code, players, of, waited }) => {
+        const row = document.createElement('li'), words = document.createElement('span'), here = document.createElement('strong'), join = document.createElement('a');
+        here.textContent = `${players} of ${of} heroes here`;
+        words.append(here, waited < 60 ? ', just lit' : `, waiting ${Math.floor(waited / 60)} min`);
+        join.href = `little-fire/?join=${encodeURIComponent(code)}`;
+        join.textContent = 'Join';
+        join.setAttribute('aria-label', `Join the fire with ${players} of ${of} heroes`);
+        row.append(words, join);
+        return row;
+      });
+      if (!rows.length) { const row = document.createElement('li'); row.textContent = 'No fires are open right now.'; rows.push(row); }
+      fires.replaceChildren(...rows);
+    }
+    if (MEETING_PLACE) { lookForFires(); setInterval(lookForFires, 10000); }
+  </script>
 </body>
 </html>
